@@ -1,0 +1,173 @@
+body {
+    background-color: #fff;
+}
+
+header {
+    background-color: #F8F8F8;
+}
+
+header .mb-4 {
+    margin: 0 !important;
+}
+
+header .logo_img {
+    display: block;
+    width: 46px;
+    height: 46px;
+}
+
+header .cart_img {
+    width: 28px;
+    height: 28px;
+    padding-bottom: 5px;
+}
+
+header .login_img {
+    width: 16px;
+    height: 16px;
+}
+
+header span {
+    color: #212529;
+}
+
+header .nav-link {
+    color: #212529;
+}
+
+header .nav-link:hover {
+    color: #6c757d;
+}
+
+
+main .card {
+    width: 412px;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+main .card .card_img {
+    height: 350px;
+    object-fit: contain;
+    padding-top: 24px;
+}
+
+main .card .btn-group {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+main .card-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    justify-content: space-between;
+}
+
+footer {
+    background-color: #F8F8F8;
+    margin-top: 1rem !important;
+}
+
+footer .my-5 {
+    margin: 0 !important;
+    padding-top: 2rem !important;
+    padding-bottom: 2rem !important;
+}
+
+footer .logo_img {
+    display: block;
+    width: 40px;
+    height: 40px;
+}
+
+.modal-backdrop.show {
+    backdrop-filter: blur(5px) brightness(70%);
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+    background: linear-gradient(145deg, #2d2d2d, #1f1f1f);
+    border: 1px solid #404040;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.form-control {
+    background-color: #F8F8F8;
+    border: 1px solid #404040;
+    color: #212529;
+    transition: all 0.3s;
+}
+
+.form-control:focus {
+    background-color: #3d3d3d;
+    border-color: #666;
+    color: #e0e0e0;
+    box-shadow: 0 0 0 0.25rem rgba(100, 100, 100, 0.25);
+}
+
+.form-control::placeholder {
+    color: #888;
+}
+
+.btn-outline-dark {
+    border-color: #666;
+    color: #212529;
+}
+
+.btn-outline-dark:hover {
+    background-color: #333;
+    border-color: #888;
+    color: #fff;
+}
+
+.btn-secondary {
+    background-color: #444;
+    border-color: #555;
+}
+
+.btn-secondary:hover {
+    background-color: #555;
+    border-color: #666;
+}
+
+.btn-primary {
+    background: #444;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px #555;
+    background-color: #666;
+    border-color: #777;
+}
+
+.nav-link {
+    color: #212529 !important;
+    transition: color 0.3s;
+}
+
+.nav-link:hover {
+    color: #b0b0b0 !important;
+}
+
+.modal.fade .modal-dialog {
+    transform: scale(0.8);
+    opacity: 0;
+    transition: all 0.3s ease-out;
+}
+
+.modal.show .modal-dialog {
+    transform: scale(1);
+    opacity: 1;
+}

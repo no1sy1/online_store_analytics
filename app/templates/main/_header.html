@@ -1,0 +1,87 @@
+<header class="border-bottom">
+    <div class="container"> 
+        <div class="d-flex flex-wrap justify-content-center py-3 mb-4">
+            <a href="/" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto link-body-emphasis text-decoration-none"> 
+                <img src="{{ url_for('static', filename='img/shopping-bag.png') }}" alt="" class="logo_img">
+                <span class="fs-4">Online Store</span> 
+            </a> 
+            <ul class="nav nav-pills"> 
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Новинки</a>
+                </li> 
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Каталог</a>
+                </li> 
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <img src="{{ url_for('static', filename='img/cart.svg') }}" alt=" " class="cart_img">
+                    </a>
+                </li> 
+            </ul>
+            <div class="text-end"> 
+                {% if current_user.is_authenticated %}
+                    <div class="dropdown">
+                        <button class="btn btn-outline-dark dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            {{ current_user.full_name or current_user.email }}
+                            {% if current_user.is_admin %}
+                                <span class="badge bg-danger ms-1">Admin</span>
+                            {% endif %}
+                        </button>
+                        <ul class="dropdown-menu">
+                            {% if current_user.is_admin %}
+                            <li>
+                                <a class="dropdown-item text-primary" href="/admin/dashboard">
+                                    <i class="fas fa-chart-line me-2"></i>Админ панель
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            {% endif %}
+                            <li>
+                                <a class="dropdown-item text-danger" href="/logout">
+                                    <i class="fas fa-sign-out-alt me-2"></i>Выйти
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                {% else %}
+                    <button type="button" class="btn btn-outline-dark me-2" onclick="showLoginForm()">
+                        Вход
+                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="showRegisterForm()">
+                        Регистрация
+                    </button>
+                {% endif %}
+            </div>
+        </div> 
+    </div>
+</header> 
+
+<div id="loginFormContainer" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 20px; z-index: 1000; border-radius: 10px; box-shadow: 0 0 20px rgba(0,0,0,0.3);">
+    <div style="position: relative;">
+        <button onclick="hideLoginForm()" style="position: absolute; right: 10px; top: 10px; background: none; border: none; font-size: 20px;">×</button>
+        <h3>Вход в аккаунт</h3>
+        <form id="realLoginForm" method="POST" action="/login" onsubmit="return validateLogin()">
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" name="email" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Пароль</label>
+                <input type="password" class="form-control" name="password" required>
+            </div>
+            <div class="mb-3 form-check">
+                <input type="checkbox" class="form-check-input" name="remember">
+                <label class="form-check-label">Запомнить меня</label>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Войти</button>
+        </form>
+        <div class="mt-3 text-center">
+            <p>Нет аккаунта? <a href="#" onclick="showRegisterForm()">Зарегистрируйтесь</a></p>
+        </div>
+    </div>
+</div>
+
+
+<div id="overlay" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 999; transition: all 0.3s ease;"></div>
+
+<script src="{{url_for('static', filename='js/main.js')}}"></script>
